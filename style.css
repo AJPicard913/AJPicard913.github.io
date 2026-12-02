@@ -280,7 +280,7 @@
 .web-card-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font-size:11px;line-height:1.6;color:#777d70}
 .web-card-action{color:#343b2c;font-weight:500}
 .web-project-featured{grid-column:1/-1}
-.web-card-featured{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.web-card-featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .web-card-featured .web-stage{display:flex;align-items:center;padding:38px 32px}
 .web-card-featured .web-browser{width:100%;border-bottom:1px solid #2330261c;border-radius:10px}
 .web-card-featured .web-card-body{justify-content:center;padding:40px}
@@ -293,7 +293,7 @@
   .web-grid{gap:22px}
   .web-stage{padding:21px 21px 0}
   .web-card-body{padding:24px}
-  .web-card-featured{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+  .web-card-featured{grid-template-columns:repeat(2,minmax(0,1fr))}
   .web-card-featured .web-stage{padding:28px 22px}
   .web-card-featured .web-card-body{padding:30px}
   .web-card-footer{gap:8px 18px}
