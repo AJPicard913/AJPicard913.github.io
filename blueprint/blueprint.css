@@ -1,0 +1,28 @@
+.blueprint{--bg:#09121e;--panel:#101f32;--line:#293c55;--ink:#f2f8ff}
+.blueprint .site-nav{min-height:76px;border-bottom:0}
+.blueprint .brand img{width:35px;height:35px;border-radius:9px}
+.drawing{--rule:#a6cbff25;--pin:#cae3ffb3;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;text-align:center;min-height:clamp(560px,calc(100svh - 118px),790px);padding:62px 28px 67px;border:1px solid #94c1ff75;border-radius:3px;background-color:#07399a;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px),repeating-linear-gradient(90deg,transparent 0 119px,#acccff21 119px 120px),repeating-linear-gradient(transparent 0 119px,#acccff21 119px 120px),radial-gradient(ellipse at 50% 41%,#185fce 0,#0b45ab 52%,#122b75 100%);background-size:24px 24px,24px 24px,100% 100%,100% 100%,100% 100%;box-shadow:inset 0 0 0 9px #081f7940,0 24px 70px #050a1e94}
+.drawing::after{content:"";position:absolute;inset:12px;border:1px solid #bbe0ff40;pointer-events:none;z-index:-1}
+.sheet-index{position:absolute;top:20px;left:29px;right:29px;display:flex;justify-content:space-between;color:#e2edff;font:600 .64rem ui-monospace,monospace;letter-spacing:.13em}
+.sheet-index i{font-style:normal;padding-left:8px}.sheet-index.bottom{top:auto;bottom:19px;align-items:center}.sheet-index a{padding:7px 0;text-transform:uppercase}.sheet-index a:hover{text-decoration:underline}
+.sheet-mark{position:absolute;width:14px;height:14px;pointer-events:none;background:linear-gradient(transparent 6px,var(--pin) 6px 7px,transparent 7px),linear-gradient(90deg,transparent 6px,var(--pin) 6px 7px,transparent 7px)}
+.sheet-mark.tl{top:5px;left:5px}.sheet-mark.tr{top:5px;right:5px}.sheet-mark.bl{bottom:5px;left:5px}.sheet-mark.br{bottom:5px;right:5px}
+.drawing h1{font-size:clamp(5rem,11.5vw,10.4rem);line-height:.84;letter-spacing:-.073em;word-spacing:.085em; margin:2px 0 22px;text-align:center;color:#f7fbff}
+.drawing h1 em{color:#e6f5ff;text-shadow:0 0 28px #75baff66}
+.drawing-copy p{font-size:clamp(.91rem,1.65vw,1.32rem);font-weight:580;letter-spacing:-.02em;color:#eff7ff}
+.sketch{display:grid;width:min(100%,560px);padding:13px 14px 10px;margin-top:26px;border:1px solid #a1c9ff8c;border-radius:12px;background:#081a37;box-shadow:0 12px 32px #001144a0,inset 0 1px 0 #3d70b8;text-align:left}
+.sketch-label{display:flex;align-items:center;gap:7px;color:#a7ccff;font:650 .65rem ui-monospace,monospace;letter-spacing:.12em}
+.sketch-label svg{width:15px;height:15px}
+.sketch textarea{width:100%;display:block;resize:vertical;min-height:64px;border:0;padding:7px 2px;background:transparent;color:#fff;font:inherit;outline-offset:1px}
+.sketch textarea::placeholder{color:#b2c6e3;opacity:1}
+.sketch-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;text-align:left}
+.sketch-bar>span{font-size:.73rem;color:#a7b9d5}
+.sketch button{border:1px solid #add2ff;background:#b9dbff;color:#081a37;border-radius:6px;padding:7px 10px;min-height:37px;font-size:.79rem;font-weight:800;cursor:pointer}
+.sketch button:hover{background:#e7f4ff}
+.starter button{cursor:pointer;min-height:42px;padding:0 7px;background:transparent;border:0;color:#f0f7ff;font-size:.78rem;text-decoration:underline;text-underline-offset:4px}
+.blueprint #example{border-top:0}.blueprint #example h2{max-width:none}.blueprint #example:focus{outline:none}.blueprint #example .example-panel{min-height:365px}
+.preview-brief{margin-top:25px;background:#152840;border-left:2px solid #83bbff;padding:14px 20px;border-radius:0 10px 10px 0}
+.preview-brief p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.preview-brief small{color:var(--mute)}
+.blueprint .beta{background-color:#10306c}
+@media(max-width:700px){.blueprint .site-nav{min-height:64px}.drawing{width:calc(100% - 22px);min-height:clamp(515px,calc(100svh - 94px),650px);padding:54px 20px 61px}.sheet-index{inset-inline:21px;font-size:.57rem}.drawing h1{font-size:clamp(4.75rem,15.5vw,7rem);margin-bottom:18px}.sketch{margin-top:22px}}
+@media(max-width:365px){.drawing{padding-inline:18px}.drawing h1{font-size:4.45rem}.sketch-bar>span{font-size:.68rem}.sketch button{font-size:.74rem}.sheet-index.bottom>span{letter-spacing:.04em}}
