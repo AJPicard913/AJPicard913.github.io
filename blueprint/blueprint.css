@@ -1,15 +1,3 @@
-.blueprint{--bg:#09121e;--panel:#101f32;--line:#293c55;--ink:#f2f8ff}
-.blueprint .site-nav{min-height:76px;border-bottom:0}
-.blueprint .brand img{width:35px;height:35px;border-radius:9px}
-.drawing{--rule:#a6cbff25;--pin:#cae3ffb3;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;text-align:center;min-height:clamp(560px,calc(100svh - 118px),790px);padding:62px 28px 67px;border:1px solid #94c1ff75;border-radius:3px;background-color:#07399a;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px),repeating-linear-gradient(90deg,transparent 0 119px,#acccff21 119px 120px),repeating-linear-gradient(transparent 0 119px,#acccff21 119px 120px),radial-gradient(ellipse at 50% 41%,#185fce 0,#0b45ab 52%,#122b75 100%);background-size:24px 24px,24px 24px,100% 100%,100% 100%,100% 100%;box-shadow:inset 0 0 0 9px #081f7940,0 24px 70px #050a1e94}
-.drawing::after{content:"";position:absolute;inset:12px;border:1px solid #bbe0ff40;pointer-events:none;z-index:-1}
-.sheet-index{position:absolute;top:20px;left:29px;right:29px;display:flex;justify-content:space-between;color:#e2edff;font:600 .64rem ui-monospace,monospace;letter-spacing:.13em}
-.sheet-index i{font-style:normal;padding-left:8px}.sheet-index.bottom{top:auto;bottom:19px;align-items:center}.sheet-index a{padding:7px 0;text-transform:uppercase}.sheet-index a:hover{text-decoration:underline}
-.sheet-mark{position:absolute;width:14px;height:14px;pointer-events:none;background:linear-gradient(transparent 6px,var(--pin) 6px 7px,transparent 7px),linear-gradient(90deg,transparent 6px,var(--pin) 6px 7px,transparent 7px)}
-.sheet-mark.tl{top:5px;left:5px}.sheet-mark.tr{top:5px;right:5px}.sheet-mark.bl{bottom:5px;left:5px}.sheet-mark.br{bottom:5px;right:5px}
-.drawing h1{font-size:clamp(5rem,11.5vw,10.4rem);line-height:.84;letter-spacing:-.073em;word-spacing:.085em; margin:2px 0 22px;text-align:center;color:#f7fbff}
-.drawing h1 em{color:#e6f5ff;text-shadow:0 0 28px #75baff66}
-.drawing-copy p{font-size:clamp(.91rem,1.65vw,1.32rem);font-weight:580;letter-spacing:-.02em;color:#eff7ff}
 .sketch{display:grid;width:min(100%,560px);padding:13px 14px 10px;margin-top:26px;border:1px solid #a1c9ff8c;border-radius:12px;background:#081a37;box-shadow:0 12px 32px #001144a0,inset 0 1px 0 #3d70b8;text-align:left}
 .sketch-label{display:flex;align-items:center;gap:7px;color:#a7ccff;font:650 .65rem ui-monospace,monospace;letter-spacing:.12em}
 .sketch-label svg{width:15px;height:15px}
@@ -20,9 +8,72 @@
 .sketch button{border:1px solid #add2ff;background:#b9dbff;color:#081a37;border-radius:6px;padding:7px 10px;min-height:37px;font-size:.79rem;font-weight:800;cursor:pointer}
 .sketch button:hover{background:#e7f4ff}
 .starter button{cursor:pointer;min-height:42px;padding:0 7px;background:transparent;border:0;color:#f0f7ff;font-size:.78rem;text-decoration:underline;text-underline-offset:4px}
-.blueprint #example{border-top:0}.blueprint #example h2{max-width:none}.blueprint #example:focus{outline:none}.blueprint #example .example-panel{min-height:365px}
-.preview-brief{margin-top:25px;background:#152840;border-left:2px solid #83bbff;padding:14px 20px;border-radius:0 10px 10px 0}
-.preview-brief p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.preview-brief small{color:var(--mute)}
-.blueprint .beta{background-color:#10306c}
-@media(max-width:700px){.blueprint .site-nav{min-height:64px}.drawing{width:calc(100% - 22px);min-height:clamp(515px,calc(100svh - 94px),650px);padding:54px 20px 61px}.sheet-index{inset-inline:21px;font-size:.57rem}.drawing h1{font-size:clamp(4.75rem,15.5vw,7rem);margin-bottom:18px}.sketch{margin-top:22px}}
-@media(max-width:365px){.drawing{padding-inline:18px}.drawing h1{font-size:4.45rem}.sketch-bar>span{font-size:.68rem}.sketch button{font-size:.74rem}.sheet-index.bottom>span{letter-spacing:.04em}}
+
+.blueprint {
+  --bg: #f8faff;
+  --panel: #fff;
+  --ink: #132039;
+  --mute: #475873;
+  --accent: #174fe2;
+  --line: #d2dcec;
+  --btn: #174fe2;
+  --btn-ink: #fff;
+}
+.blueprint .site-nav {min-height: 74px; border-bottom: 1px solid var(--line)}
+.brand img {border-radius: 10px}
+.blueprint .site-nav .nav-cta {border-color: var(--line); color: var(--ink)}
+.intro {text-align: center; padding: clamp(40px, 6vw, 86px) 16px 108px; background: radial-gradient(ellipse at 50% 100%,#d9e8ff 0,transparent 68%)}
+.intro h1 {margin: 0; font-size: clamp(3.4rem,8.1vw,8.2rem); line-height: .95; letter-spacing: -.054em; font-weight: 690}
+.intro h1 em {font-family: ui-serif, Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.046em; color: #174fdb}
+.intro p {max-width: 49ch; margin: 22px auto 0; color: var(--mute); font-size: clamp(1rem,1.5vw,1.23rem); line-height: 1.5}
+.intro-actions {margin-top: 23px; display: flex; align-items: center; justify-content: center; gap: 22px}
+.intro-actions .button,.beta .button {border-radius: 100px; padding-inline: 21px}
+.demo-link {display: inline-flex; align-items: center; gap: 8px; min-height: 46px; font-size: .92rem; font-weight: 650}
+.demo-link:hover {color: var(--accent)}
+.play-mark {border: 1px solid currentColor; border-radius: 100%; width: 21px; height: 21px; display: grid; place-content: center; font-size: 9px; padding-left: 2px}
+.studio {position: relative; isolation: isolate; color: #fff; scroll-margin-top: 64px; background-color: #164bc4;
+  background-image: linear-gradient(#f0f8ff12 1px,transparent 1px), linear-gradient(90deg,#f0f8ff12 1px,transparent 1px), radial-gradient(ellipse at 50% 20%,#4185fa 0,#245fd7 38%,#113a9c 100%);
+  background-size: 26px 26px,26px 26px,100% 100%; border-block: 1px solid #366cd3}
+.studio-grid {position: relative; width: min(1100px,92%); margin: auto; padding-bottom: 28px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(18px,4vw,62px); align-items: center}
+.studio-copy {max-width: 275px; justify-self: end}
+.studio-copy h2 {font-size: clamp(1.8rem,3.5vw,3.6rem); margin: 0 0 13px; letter-spacing: -.055em; line-height: 1}
+.studio-copy p {color: #e0ebff; font-size: 1rem; max-width: 26ch}
+.chapters {display: grid; gap: 3px; margin-top: 24px}
+.chapters button {border: 0; min-height: 39px; padding: 4px 0; background: transparent; color: #e3edff; text-align: left; cursor: pointer; display: flex; gap: 10px; align-items: center; font-size: .88rem}
+.chapters button::before {content: ''; width: 14px; height: 3px; border-radius: 4px; background: #b8ceff77}
+.chapters button[aria-pressed=true] {color: #fff; font-weight: 700}
+.chapters button[aria-pressed=true]::before {background: #fff}
+.device-column {display: grid; justify-items: center; margin-top: -62px; z-index: 1}
+.handset {width: clamp(240px,25vw,320px); padding: 6px; background: #13171e; border: 2px solid #727a85; box-shadow: 0 0 0 1px #333f52, inset 0 0 0 1px #afbac6, 0 20px 38px #031a5840; border-radius: 45px}
+.handset video {display: block; width: 100%; height: auto; aspect-ratio: 630 / 1370; background: white; border-radius: 37px}
+.playback {margin-top: 16px; border-radius: 30px; border: 1px solid #adc7ff88; padding: 7px 17px; min-height: 42px; background: #103893; color: #fff; cursor: pointer; font-weight: 650; font-size: .83rem}
+.studio :focus-visible {outline-color: white}
+.schematic {width: min(200px,85%); aspect-ratio: 1; position: relative; opacity: .52; background: linear-gradient(#afcfff,#afcfff) center/100% 1px no-repeat, linear-gradient(#afcfff,#afcfff) center/1px 100% no-repeat}
+.schematic i {position: absolute; inset: 15%; border: 1px solid #d2e6ff; border-radius: 26%}
+.schematic i:nth-child(2) {transform: translate(7%,-7%)}
+.schematic i:nth-child(3) {inset: 23%; border-radius: 50%; border-style: dashed}
+.brief-tool {margin: 22px 0 0; max-width: 560px}
+.brief-tool summary {cursor: pointer; color: var(--accent); font-weight: 650}
+.brief-tool .sketch {margin-top: 12px}
+.brief-tool .starter button {color: var(--accent)}
+.preview-brief {margin-top: 22px; padding: 16px; background: #e6eeff; border-left: 3px solid var(--accent); overflow-wrap: anywhere}
+.blueprint #example {border-top: 0}
+.blueprint #example:focus {outline: none}
+.blueprint .beta {background: #e7efff}
+@media(max-width:700px) {
+  .blueprint .site-nav {min-height: 62px}
+  .intro {padding: 39px 16px 92px}
+  .intro h1 {font-size: clamp(3.1rem,11.4vw,5rem)}
+  .intro p {max-width: 34ch; margin-top: 17px}
+  .intro-actions {gap: 15px; margin-top: 15px}
+  .studio-grid {display: flex; flex-direction: column; gap: 25px; padding-bottom: 34px}
+  .device-column {order: -1; margin-top: -52px}
+  .handset {width: min(72vw,286px); border-radius: 36px}
+  .handset video {border-radius: 29px}
+  .studio-copy {text-align: center; max-width: 100%}
+  .studio-copy h2 br {display: none}
+  .studio-copy p {max-width: 33ch; margin: auto}
+  .chapters {display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 15px; margin-top: 12px}
+  .chapters button {font-size: .8rem}
+  .schematic {display: none}
+}
