@@ -15,7 +15,7 @@ sketch.addEventListener('submit', (event) => {
   document.querySelector('#brief-copy').textContent = value;
   brief.hidden = !value;
   if (location.hash !== '#example') history.pushState(null, '', '#example');
-  const section = document.querySelector('#example');
+  const section = brief.hidden ? document.querySelector('#example') : brief;
   section.tabIndex = -1;
   section.focus({preventScroll: true});
   section.scrollIntoView({block: 'start'});
@@ -24,8 +24,6 @@ sketch.addEventListener('submit', (event) => {
 document.querySelector('.brief-tool').hidden = false;
 
 const clip = document.querySelector('#demo-video');
-const chapters = document.querySelector('.chapters');
-const chapterButtons = [...chapters.querySelectorAll('button')];
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let wantsPlayback = !motion.matches;
 let visible = false;
@@ -40,7 +38,6 @@ function clearFallback() {
   clearTimeout(startupTimer);
   fallback?.remove();
   fallback = undefined;
-  chapters.hidden = false;
   labelPlayback();
 }
 
@@ -49,9 +46,8 @@ function showFallback() {
   fallback = new Image();
   fallback.alt = '';
   fallback.className = 'demo-motion';
-  fallback.src = 'packing-motion.webp';
+  fallback.src = 'weekend-motion.webp';
   clip.after(fallback);
-  chapters.hidden = true;
   labelPlayback();
 }
 
@@ -81,7 +77,6 @@ function pauseDemo() {
   clearFallback();
 }
 
-chapters.hidden = false;
 clip.tabIndex = 0;
 clip.setAttribute('role', 'button');
 function labelPlayback() {
@@ -107,14 +102,7 @@ clip.addEventListener('keydown', event => {
 });
 clip.addEventListener('timeupdate', () => {
   if (!clip.paused && clip.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) clearFallback();
-  const active = chapterButtons.filter(button => Number(button.dataset.start) <= clip.currentTime).pop();
-  chapterButtons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 });
-chapterButtons.forEach(button => button.addEventListener('click', () => {
-  wantsPlayback = true;
-  clip.currentTime = Number(button.dataset.start);
-  playDemo();
-}));
 function updatePlayback() {
   clearTimeout(autoplayTimer);
   if (!visible || document.hidden || !wantsPlayback) {

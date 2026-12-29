@@ -34,23 +34,11 @@
   background-image: linear-gradient(#f0f8ff12 1px,transparent 1px), linear-gradient(90deg,#f0f8ff12 1px,transparent 1px), radial-gradient(ellipse at 50% 20%,#2c6ad7 0,#2055c7 38%,#113a9c 100%);
   background-size: 26px 26px,26px 26px,100% 100%; border-bottom: 1px solid #366cd3}
 .studio {position: relative; isolation: isolate; scroll-margin-top: 64px}
-.studio-grid {position: relative; width: min(1100px,92%); margin: auto; padding-bottom: 28px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(18px,4vw,62px); align-items: center}
-.studio-copy {max-width: 275px; justify-self: end}
-.studio-copy h2 {font-size: clamp(1.8rem,3.5vw,3.6rem); margin: 0 0 13px; letter-spacing: -.055em; line-height: 1}
-.studio-copy p {color: #e0ebff; font-size: 1rem; max-width: 26ch}
-.chapters {display: grid; gap: 3px; margin-top: 24px}
-.chapters button {border: 0; min-height: 39px; padding: 4px 0; background: transparent; color: #e3edff; text-align: left; cursor: pointer; display: flex; gap: 10px; align-items: center; font-size: .88rem}
-.chapters button::before {content: ''; width: 14px; height: 3px; border-radius: 4px; background: #b8ceff77}
-.chapters button[aria-pressed=true] {color: #fff; font-weight: 700}
-.chapters button[aria-pressed=true]::before {background: #fff}
+.studio-grid {position: relative; width: min(1100px,92%); margin: auto; padding-bottom: 28px; display: grid; justify-items: center; align-items: center}
 .device-column {display: grid; justify-items: center; margin-top: -62px; z-index: 1}
 .handset {position: relative; width: clamp(240px,25vw,320px); padding: 6px; background: #13171e; border: 2px solid #727a85; box-shadow: 0 0 0 1px #333f52, inset 0 0 0 1px #afbac6, 0 20px 38px #031a5840; border-radius: 45px}
-.handset video {display: block; width: 100%; height: auto; aspect-ratio: 630 / 1370; background: white; border-radius: 37px}
+.handset video {display: block; width: 100%; height: auto; aspect-ratio: 630 / 1364; background: white; border-radius: 37px}
 .handset .demo-motion {position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 37px; pointer-events: none}
-.schematic {width: min(200px,85%); aspect-ratio: 1; position: relative; opacity: .52; background: linear-gradient(#afcfff,#afcfff) center/100% 1px no-repeat, linear-gradient(#afcfff,#afcfff) center/1px 100% no-repeat}
-.schematic i {position: absolute; inset: 15%; border: 1px solid #d2e6ff; border-radius: 26%}
-.schematic i:nth-child(2) {transform: translate(7%,-7%)}
-.schematic i:nth-child(3) {inset: 23%; border-radius: 50%; border-style: dashed}
 .brief-tool {margin: 22px 0 0; max-width: 560px}
 .brief-tool summary {cursor: pointer; color: var(--accent); font-weight: 650}
 .brief-tool .sketch {margin-top: 12px}
@@ -65,14 +53,39 @@
   .intro h1 {font-size: clamp(3.1rem,11.4vw,5rem)}
   .intro p {max-width: 34ch; margin-top: 17px}
   .intro-actions {gap: 15px; margin-top: 15px}
-  .studio-grid {display: flex; flex-direction: column; gap: 25px; padding-bottom: 34px}
+  .studio-grid {padding-bottom: 34px}
   .device-column {order: -1; margin-top: -52px}
   .handset {width: min(72vw,286px); border-radius: 36px}
   .handset video, .handset .demo-motion {border-radius: 29px}
-  .studio-copy {text-align: center; max-width: 100%}
-  .studio-copy h2 br {display: none}
-  .studio-copy p {max-width: 33ch; margin: auto}
-  .chapters {display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 15px; margin-top: 12px}
-  .chapters button {font-size: .8rem}
-  .schematic {display: none}
+}
+
+.story {padding-block: clamp(56px,8vw,108px)}
+.story h2, .workbench h2 {font-size: clamp(2.6rem,5vw,5.3rem); max-width: 15ch; margin: 0}
+.story-step {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px,7vw,100px); align-items: center; padding-block: clamp(32px,4vw,60px); border-bottom: 1px solid var(--line)}
+.step-copy {max-width: 36ch; justify-self: center}
+.step-copy h3 {font-size: clamp(2.2rem,3.8vw,3.9rem); margin: 0 0 17px}
+.step-copy p,.bench-copy dd {line-height: 1.55; font-size: clamp(1rem,1.3vw,1.13rem)}
+.step-copy p {color: var(--mute)}
+.step-stage,.bench-figure {display: grid; place-items: center; padding: 30px 14px; border-radius: 25px}
+.step-stage {background-color: #e6effe; background-image: radial-gradient(#89a9d47a 1px,transparent 1.3px); background-size: 16px 16px}
+.story-step:nth-of-type(even) .step-stage {grid-column: 1; grid-row: 1; background-color: #e7f1f3}
+.story-phone {width: clamp(180px,18vw,254px); border: 5px solid #171f30; border-radius: 34px; box-shadow: 0 12px 25px #142a4d30; overflow: hidden; background: #0c1118}
+.story-phone img {width: 100%; height: auto; display: block}
+.workbench {background: #0b1c38; color: #f3f7ff}
+.bench-inner {display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(25px,6vw,84px); padding-block: clamp(48px,7vw,98px); align-items: center}
+.bench-copy dl {margin: 30px 0 0}
+.bench-copy dt {border-top: 1px solid #527397; padding-top: 18px; font-size: 1.25rem; font-weight: 680}
+.bench-copy dd {margin: 5px 0 18px; color: #bfd3ee; max-width: 49ch}
+.bench-figure {margin: 0; background: linear-gradient(145deg,#1b4792,#142c57)}
+.download {display: grid; justify-items: center; text-align: center; padding: clamp(32px,7vw,80px) 18px; background: #e7efff; border-radius: 20px}
+.download img {border-radius: 14px}
+.download h2 {margin: 18px 0 10px}
+.download p {color: var(--mute); margin-bottom: 20px}
+.download .button {border-radius: 30px}
+@media(max-width:700px){
+  .story-step,.bench-inner {grid-template-columns: 1fr}
+  .step-copy {justify-self: start; max-width: 46ch}
+  .story-step {gap: 18px}
+  .story-step:nth-of-type(even) .step-stage {grid-column: auto; grid-row: auto}
+  .story-phone {width: min(64vw,245px)}
 }
