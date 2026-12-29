@@ -49,7 +49,7 @@ function showFallback() {
   fallback.addEventListener('load', event => {
     if (event.currentTarget === fallback) clip.pause();
   }, {once: true});
-  fallback.src = 'weekend-motion.webp?v=11';
+  fallback.src = 'weekend-motion.webp?v=12';
   clip.after(fallback);
   labelPlayback();
 }
