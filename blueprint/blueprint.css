@@ -22,15 +22,18 @@
 .blueprint .site-nav {min-height: 74px; border-bottom: 1px solid var(--line)}
 .brand img {border-radius: 10px}
 .blueprint .site-nav .nav-cta {border-color: var(--line); color: var(--ink)}
-.intro {text-align: center; padding: clamp(40px, 6vw, 86px) 16px 108px; background: radial-gradient(ellipse at 50% 100%,#d9e8ff 0,transparent 68%)}
+.intro {text-align: center; padding: clamp(40px, 6vw, 86px) 16px 108px}
 .intro h1 {margin: 0; font-size: clamp(3.4rem,8.1vw,8.2rem); line-height: .95; letter-spacing: -.054em; font-weight: 690}
-.intro h1 em {font-family: ui-serif, Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.046em; color: #174fdb}
-.intro p {max-width: 49ch; margin: 22px auto 0; color: var(--mute); font-size: clamp(1rem,1.5vw,1.23rem); line-height: 1.5}
+.intro h1 em {font-family: ui-serif, Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -.046em; color: #d4ebff}
+.intro p {max-width: 49ch; margin: 22px auto 0; color: #f2f7ff; font-size: clamp(1rem,1.5vw,1.23rem); line-height: 1.5}
 .intro-actions {margin-top: 23px; display: flex; align-items: center; justify-content: center; gap: 22px}
 .intro-actions .button,.beta .button {border-radius: 100px; padding-inline: 21px}
-.studio {position: relative; isolation: isolate; color: #fff; scroll-margin-top: 64px; background-color: #164bc4;
-  background-image: linear-gradient(#f0f8ff12 1px,transparent 1px), linear-gradient(90deg,#f0f8ff12 1px,transparent 1px), radial-gradient(ellipse at 50% 20%,#4185fa 0,#245fd7 38%,#113a9c 100%);
-  background-size: 26px 26px,26px 26px,100% 100%; border-block: 1px solid #366cd3}
+.intro .primary {background: white; color: #123da0; border-color: white}
+.blueprint-grid :focus-visible {outline-color: white}
+.blueprint-grid {color: white; background-color: #164bc4;
+  background-image: linear-gradient(#f0f8ff12 1px,transparent 1px), linear-gradient(90deg,#f0f8ff12 1px,transparent 1px), radial-gradient(ellipse at 50% 20%,#2c6ad7 0,#2055c7 38%,#113a9c 100%);
+  background-size: 26px 26px,26px 26px,100% 100%; border-bottom: 1px solid #366cd3}
+.studio {position: relative; isolation: isolate; scroll-margin-top: 64px}
 .studio-grid {position: relative; width: min(1100px,92%); margin: auto; padding-bottom: 28px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: clamp(18px,4vw,62px); align-items: center}
 .studio-copy {max-width: 275px; justify-self: end}
 .studio-copy h2 {font-size: clamp(1.8rem,3.5vw,3.6rem); margin: 0 0 13px; letter-spacing: -.055em; line-height: 1}
@@ -43,7 +46,6 @@
 .device-column {display: grid; justify-items: center; margin-top: -62px; z-index: 1}
 .handset {width: clamp(240px,25vw,320px); padding: 6px; background: #13171e; border: 2px solid #727a85; box-shadow: 0 0 0 1px #333f52, inset 0 0 0 1px #afbac6, 0 20px 38px #031a5840; border-radius: 45px}
 .handset video {display: block; width: 100%; height: auto; aspect-ratio: 630 / 1370; background: white; border-radius: 37px}
-.studio :focus-visible {outline-color: white}
 .schematic {width: min(200px,85%); aspect-ratio: 1; position: relative; opacity: .52; background: linear-gradient(#afcfff,#afcfff) center/100% 1px no-repeat, linear-gradient(#afcfff,#afcfff) center/1px 100% no-repeat}
 .schematic i {position: absolute; inset: 15%; border: 1px solid #d2e6ff; border-radius: 26%}
 .schematic i:nth-child(2) {transform: translate(7%,-7%)}
