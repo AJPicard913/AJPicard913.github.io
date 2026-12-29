@@ -46,7 +46,10 @@ function showFallback() {
   fallback = new Image();
   fallback.alt = '';
   fallback.className = 'demo-motion';
-  fallback.src = 'weekend-motion.webp';
+  fallback.addEventListener('load', event => {
+    if (event.currentTarget === fallback) clip.pause();
+  }, {once: true});
+  fallback.src = 'weekend-motion.webp?v=9';
   clip.after(fallback);
   labelPlayback();
 }
@@ -101,7 +104,7 @@ clip.addEventListener('keydown', event => {
   }
 });
 clip.addEventListener('timeupdate', () => {
-  if (!clip.paused && clip.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) clearFallback();
+  if (!clip.paused && clip.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) clearTimeout(startupTimer);
 });
 function updatePlayback() {
   clearTimeout(autoplayTimer);
