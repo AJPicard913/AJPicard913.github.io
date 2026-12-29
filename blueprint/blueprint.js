@@ -24,50 +24,63 @@ sketch.addEventListener('submit', (event) => {
 document.querySelector('.brief-tool').hidden = false;
 
 const clip = document.querySelector('#demo-video');
-const playback = document.querySelector('#playback');
 const chapters = document.querySelector('.chapters');
 const chapterButtons = [...chapters.querySelectorAll('button')];
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let allowAutomaticPlay = !motion.matches;
+let wantsPlayback = !motion.matches;
 let visible = false;
 
 function playDemo() {
-  clip.play().catch(() => { playback.textContent = 'Play demo'; });
+  // Browsers can require a gesture, even for muted video. Tapping the phone retries.
+  clip.play().catch(() => {});
 }
 
-clip.controls = false;
-clip.loop = true;
-playback.hidden = false;
+clip.autoplay = wantsPlayback;
+if (!wantsPlayback) clip.pause();
 chapters.hidden = false;
-clip.addEventListener('play', () => { playback.textContent = 'Pause demo'; });
-clip.addEventListener('pause', () => { playback.textContent = 'Play demo'; });
-clip.addEventListener('error', () => {
-  playback.hidden = true;
-  chapters.hidden = true;
-  clip.controls = true;
-});
-playback.addEventListener('click', () => {
-  allowAutomaticPlay = false;
-  if (clip.paused) playDemo();
+clip.tabIndex = 0;
+clip.setAttribute('role', 'button');
+function labelPlayback() {
+  clip.setAttribute('aria-label', clip.paused ? 'Play packing app demo' : 'Pause packing app demo');
+}
+labelPlayback();
+clip.addEventListener('play', labelPlayback);
+clip.addEventListener('pause', labelPlayback);
+clip.addEventListener('error', () => { chapters.hidden = true; });
+
+function togglePlayback() {
+  wantsPlayback = clip.paused;
+  if (wantsPlayback) playDemo();
   else clip.pause();
+}
+clip.addEventListener('click', togglePlayback);
+clip.addEventListener('keydown', event => {
+  if (event.key === ' ' || event.key === 'Enter') {
+    event.preventDefault();
+    togglePlayback();
+  }
 });
 clip.addEventListener('timeupdate', () => {
   const active = chapterButtons.filter(button => Number(button.dataset.start) <= clip.currentTime).pop();
   chapterButtons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 });
 chapterButtons.forEach(button => button.addEventListener('click', () => {
+  wantsPlayback = true;
   clip.currentTime = Number(button.dataset.start);
   playDemo();
 }));
 function updatePlayback() {
   if (!visible || document.hidden) clip.pause();
-  else if (allowAutomaticPlay) playDemo();
+  else if (wantsPlayback) playDemo();
 }
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   updatePlayback();
-}, { threshold: 0.22 }).observe(clip);
+}, { threshold: 0 }).observe(clip);
 document.addEventListener('visibilitychange', updatePlayback);
 motion.addEventListener('change', () => {
-  if (motion.matches) { allowAutomaticPlay = false; clip.pause(); }
+  wantsPlayback = !motion.matches;
+  clip.autoplay = wantsPlayback;
+  if (wantsPlayback) updatePlayback();
+  else clip.pause();
 });

@@ -28,9 +28,6 @@
 .intro p {max-width: 49ch; margin: 22px auto 0; color: var(--mute); font-size: clamp(1rem,1.5vw,1.23rem); line-height: 1.5}
 .intro-actions {margin-top: 23px; display: flex; align-items: center; justify-content: center; gap: 22px}
 .intro-actions .button,.beta .button {border-radius: 100px; padding-inline: 21px}
-.demo-link {display: inline-flex; align-items: center; gap: 8px; min-height: 46px; font-size: .92rem; font-weight: 650}
-.demo-link:hover {color: var(--accent)}
-.play-mark {border: 1px solid currentColor; border-radius: 100%; width: 21px; height: 21px; display: grid; place-content: center; font-size: 9px; padding-left: 2px}
 .studio {position: relative; isolation: isolate; color: #fff; scroll-margin-top: 64px; background-color: #164bc4;
   background-image: linear-gradient(#f0f8ff12 1px,transparent 1px), linear-gradient(90deg,#f0f8ff12 1px,transparent 1px), radial-gradient(ellipse at 50% 20%,#4185fa 0,#245fd7 38%,#113a9c 100%);
   background-size: 26px 26px,26px 26px,100% 100%; border-block: 1px solid #366cd3}
@@ -46,7 +43,6 @@
 .device-column {display: grid; justify-items: center; margin-top: -62px; z-index: 1}
 .handset {width: clamp(240px,25vw,320px); padding: 6px; background: #13171e; border: 2px solid #727a85; box-shadow: 0 0 0 1px #333f52, inset 0 0 0 1px #afbac6, 0 20px 38px #031a5840; border-radius: 45px}
 .handset video {display: block; width: 100%; height: auto; aspect-ratio: 630 / 1370; background: white; border-radius: 37px}
-.playback {margin-top: 16px; border-radius: 30px; border: 1px solid #adc7ff88; padding: 7px 17px; min-height: 42px; background: #103893; color: #fff; cursor: pointer; font-weight: 650; font-size: .83rem}
 .studio :focus-visible {outline-color: white}
 .schematic {width: min(200px,85%); aspect-ratio: 1; position: relative; opacity: .52; background: linear-gradient(#afcfff,#afcfff) center/100% 1px no-repeat, linear-gradient(#afcfff,#afcfff) center/1px 100% no-repeat}
 .schematic i {position: absolute; inset: 15%; border: 1px solid #d2e6ff; border-radius: 26%}
