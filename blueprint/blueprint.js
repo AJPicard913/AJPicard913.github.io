@@ -32,6 +32,8 @@ let visible = false;
 
 let fallback;
 let startupTimer;
+let autoplayTimer;
+let playbackRequested = false;
 let attempt = 0;
 
 function clearFallback() {
@@ -43,7 +45,7 @@ function clearFallback() {
 }
 
 function showFallback() {
-  if (!visible || document.hidden || !wantsPlayback || fallback) return;
+  if (!playbackRequested || !visible || document.hidden || !wantsPlayback || fallback) return;
   fallback = new Image();
   fallback.alt = '';
   fallback.className = 'demo-motion';
@@ -62,6 +64,8 @@ function watchForStall() {
 }
 
 function playDemo() {
+  clearTimeout(autoplayTimer);
+  playbackRequested = true;
   const currentAttempt = ++attempt;
   watchForStall();
   clip.play().catch(() => {
@@ -70,13 +74,13 @@ function playDemo() {
 }
 
 function pauseDemo() {
+  clearTimeout(autoplayTimer);
+  playbackRequested = false;
   attempt++;
   clip.pause();
   clearFallback();
 }
 
-clip.autoplay = wantsPlayback;
-if (!wantsPlayback) clip.pause();
 chapters.hidden = false;
 clip.tabIndex = 0;
 clip.setAttribute('role', 'button');
@@ -112,8 +116,12 @@ chapterButtons.forEach(button => button.addEventListener('click', () => {
   playDemo();
 }));
 function updatePlayback() {
-  if (!visible || document.hidden) pauseDemo();
-  else if (wantsPlayback) playDemo();
+  clearTimeout(autoplayTimer);
+  if (!visible || document.hidden || !wantsPlayback) {
+    pauseDemo();
+  } else if (!playbackRequested) {
+    autoplayTimer = setTimeout(playDemo, 3000);
+  }
 }
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
@@ -122,7 +130,5 @@ new IntersectionObserver(([entry]) => {
 document.addEventListener('visibilitychange', updatePlayback);
 motion.addEventListener('change', () => {
   wantsPlayback = !motion.matches;
-  clip.autoplay = wantsPlayback;
-  if (wantsPlayback) updatePlayback();
-  else pauseDemo();
+  updatePlayback();
 });
