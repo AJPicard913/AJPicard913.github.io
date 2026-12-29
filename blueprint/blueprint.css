@@ -44,8 +44,9 @@
 .chapters button[aria-pressed=true] {color: #fff; font-weight: 700}
 .chapters button[aria-pressed=true]::before {background: #fff}
 .device-column {display: grid; justify-items: center; margin-top: -62px; z-index: 1}
-.handset {width: clamp(240px,25vw,320px); padding: 6px; background: #13171e; border: 2px solid #727a85; box-shadow: 0 0 0 1px #333f52, inset 0 0 0 1px #afbac6, 0 20px 38px #031a5840; border-radius: 45px}
+.handset {position: relative; width: clamp(240px,25vw,320px); padding: 6px; background: #13171e; border: 2px solid #727a85; box-shadow: 0 0 0 1px #333f52, inset 0 0 0 1px #afbac6, 0 20px 38px #031a5840; border-radius: 45px}
 .handset video {display: block; width: 100%; height: auto; aspect-ratio: 630 / 1370; background: white; border-radius: 37px}
+.handset .demo-motion {position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 37px; pointer-events: none}
 .schematic {width: min(200px,85%); aspect-ratio: 1; position: relative; opacity: .52; background: linear-gradient(#afcfff,#afcfff) center/100% 1px no-repeat, linear-gradient(#afcfff,#afcfff) center/1px 100% no-repeat}
 .schematic i {position: absolute; inset: 15%; border: 1px solid #d2e6ff; border-radius: 26%}
 .schematic i:nth-child(2) {transform: translate(7%,-7%)}
@@ -67,7 +68,7 @@
   .studio-grid {display: flex; flex-direction: column; gap: 25px; padding-bottom: 34px}
   .device-column {order: -1; margin-top: -52px}
   .handset {width: min(72vw,286px); border-radius: 36px}
-  .handset video {border-radius: 29px}
+  .handset video, .handset .demo-motion {border-radius: 29px}
   .studio-copy {text-align: center; max-width: 100%}
   .studio-copy h2 br {display: none}
   .studio-copy p {max-width: 33ch; margin: auto}

@@ -30,9 +30,49 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let wantsPlayback = !motion.matches;
 let visible = false;
 
+let fallback;
+let startupTimer;
+let attempt = 0;
+
+function clearFallback() {
+  clearTimeout(startupTimer);
+  fallback?.remove();
+  fallback = undefined;
+  chapters.hidden = false;
+  labelPlayback();
+}
+
+function showFallback() {
+  if (!visible || document.hidden || !wantsPlayback || fallback) return;
+  fallback = new Image();
+  fallback.alt = '';
+  fallback.className = 'demo-motion';
+  fallback.src = 'packing-motion.webp';
+  clip.after(fallback);
+  chapters.hidden = true;
+  labelPlayback();
+}
+
+function watchForStall() {
+  clearTimeout(startupTimer);
+  const startTime = clip.currentTime;
+  startupTimer = setTimeout(() => {
+    if (clip.paused || clip.currentTime === startTime) showFallback();
+  }, 3000);
+}
+
 function playDemo() {
-  // Browsers can require a gesture, even for muted video. Tapping the phone retries.
-  clip.play().catch(() => {});
+  const currentAttempt = ++attempt;
+  watchForStall();
+  clip.play().catch(() => {
+    if (currentAttempt === attempt) showFallback();
+  });
+}
+
+function pauseDemo() {
+  attempt++;
+  clip.pause();
+  clearFallback();
 }
 
 clip.autoplay = wantsPlayback;
@@ -41,17 +81,18 @@ chapters.hidden = false;
 clip.tabIndex = 0;
 clip.setAttribute('role', 'button');
 function labelPlayback() {
-  clip.setAttribute('aria-label', clip.paused ? 'Play packing app demo' : 'Pause packing app demo');
+  clip.setAttribute('aria-label', clip.paused && !fallback ? 'Play packing app demo' : 'Pause packing app demo');
 }
 labelPlayback();
 clip.addEventListener('play', labelPlayback);
 clip.addEventListener('pause', labelPlayback);
-clip.addEventListener('error', () => { chapters.hidden = true; });
+clip.addEventListener('error', showFallback);
+clip.addEventListener('waiting', watchForStall);
 
 function togglePlayback() {
-  wantsPlayback = clip.paused;
+  wantsPlayback = clip.paused && !fallback;
   if (wantsPlayback) playDemo();
-  else clip.pause();
+  else pauseDemo();
 }
 clip.addEventListener('click', togglePlayback);
 clip.addEventListener('keydown', event => {
@@ -61,6 +102,7 @@ clip.addEventListener('keydown', event => {
   }
 });
 clip.addEventListener('timeupdate', () => {
+  if (!clip.paused && clip.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) clearFallback();
   const active = chapterButtons.filter(button => Number(button.dataset.start) <= clip.currentTime).pop();
   chapterButtons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
 });
@@ -70,7 +112,7 @@ chapterButtons.forEach(button => button.addEventListener('click', () => {
   playDemo();
 }));
 function updatePlayback() {
-  if (!visible || document.hidden) clip.pause();
+  if (!visible || document.hidden) pauseDemo();
   else if (wantsPlayback) playDemo();
 }
 new IntersectionObserver(([entry]) => {
@@ -82,5 +124,5 @@ motion.addEventListener('change', () => {
   wantsPlayback = !motion.matches;
   clip.autoplay = wantsPlayback;
   if (wantsPlayback) updatePlayback();
-  else clip.pause();
+  else pauseDemo();
 });
