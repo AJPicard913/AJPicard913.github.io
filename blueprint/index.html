@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blueprint | Native Apple app builder</title>
-<meta name="description" content="Describe what you want to build. Blueprint turns that conversation into a native project for iPhone, iPad, or Mac, with source you can open in Xcode."><link rel="canonical" href="https://ajpicard.design/blueprint/">
-<meta property="og:type" content="website"><meta property="og:title" content="Blueprint | Native Apple app builder"><meta property="og:description" content="Describe what you want to build. Blueprint turns that conversation into a native project for iPhone, iPad, or Mac, with source you can open in Xcode."><meta property="og:url" content="https://ajpicard.design/blueprint/"><meta property="og:image" content="https://ajpicard.design/blueprint/share.jpg?v=8"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Describe your app. Blueprint builds its SwiftUI screens and connects them to on-device storage, iCloud, or a hosted database. Build and test with your Mac."><link rel="canonical" href="https://ajpicard.design/blueprint/">
+<meta property="og:type" content="website"><meta property="og:title" content="Blueprint | Native Apple app builder"><meta property="og:description" content="Describe your app. Blueprint builds its SwiftUI screens and connects them to on-device storage, iCloud, or a hosted database. Build and test with your Mac."><meta property="og:url" content="https://ajpicard.design/blueprint/"><meta property="og:image" content="https://ajpicard.design/blueprint/share.jpg?v=8"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="../product-assets/launch.css"><link rel="stylesheet" href="blueprint.css?v=8"><script src="blueprint.js?v=12" defer></script></head>
 <body class="blueprint"><a class="skip" href="#main">Skip to content</a>
 <header class="site-nav wrap"><a class="brand" href="./"><img src="icon.png" width="40" height="40" alt=""><span>Blueprint</span></a><nav aria-label="Product navigation"><a href="#how">How it works</a><a class="nav-cta" href="https://testflight.apple.com/join/ysuGGjNv">Download Blueprint <span aria-hidden="true">↗</span></a></nav></header>
@@ -10,7 +10,7 @@
 <div class="blueprint-grid">
 <section class="intro" aria-labelledby="blueprint-hero">
   <h1 id="blueprint-hero">Build an app<br><em>from your iPhone.</em></h1>
-  <p>Tell Blueprint what to make. Your paired Mac builds it in Swift, and you can try it right on your phone.</p>
+  <p>Describe your idea. Blueprint builds the screens and connects them to your data. Start with a Mac and an Apple Developer account, then try your app on your iPhone.</p>
   <div class="intro-actions">
     <a class="button primary" href="https://testflight.apple.com/join/ysuGGjNv">Download Blueprint <span aria-hidden="true">↗</span></a>
   </div>
@@ -36,11 +36,11 @@
     <div class="step-stage"><div class="story-phone"><img src="brief-phone.jpg" alt="A chat asking Blueprint for a weekend packing checklist." width="630" height="1364" loading="lazy"></div></div>
   </section>
   <section class="story-step" aria-labelledby="step-3">
-    <div class="step-copy"><h3 id="step-3">Shape the first version.</h3><p>Tell Blueprint what matters for your trip. Here, the list needs to work offline and be easy to check at a glance. Those details stay with the project as you build.</p></div>
+    <div class="step-copy"><h3 id="step-3">Decide where your data lives.</h3><p>For a checklist you’ll use on the trail, ask Blueprint to save each checkmark on your phone. Want the same list on your Mac? Ask for iCloud sync. Want a friend to help pack? Ask for a shared list they can edit by invitation.</p><p>For an app with its own user accounts, Blueprint sets up a server in your Supabase account and connects it to the app once you approve hosting.</p></div>
     <div class="step-stage"><div class="story-phone"><img src="refine-phone.jpg" alt="The packing app chat with offline storage and design preferences." width="630" height="1364" loading="lazy"></div></div>
   </section>
   <section class="story-step" aria-labelledby="step-4">
-    <div class="step-copy"><h3 id="step-4">Follow the build.</h3><p>Blueprint turns the brief into Swift. Follow its progress in chat while your Mac builds the app. You can come back to the same conversation to ask for changes.</p></div>
+    <div class="step-copy"><h3 id="step-4">Watch your idea become an app.</h3><p>Blueprint builds the list in SwiftUI and wires each row to the saved packing data. Tap a checkmark and the packed count goes up. Close the app and your choices are there when you return.</p></div>
     <div class="step-stage"><div class="story-phone"><img src="build-phone.jpg" alt="The build activity card for Weekend Packing in Blueprint." width="630" height="1364" loading="lazy"></div></div>
   </section>
   <section class="story-step" aria-labelledby="step-5">
@@ -75,6 +75,14 @@
     <figure class="bench-figure"><div class="story-phone"><img src="swift-phone.jpg" alt="A SwiftUI packing list open in Blueprint’s source viewer." width="630" height="1364" loading="lazy"></div></figure>
   </div>
 </section>
-<section class="section wrap faq" id="faq"><div><h2>FAQ</h2></div><div><details><summary>What kind of apps can I build?</summary><p>Blueprint is for native iPhone, iPad, and Mac apps, not websites.</p></details><details><summary>Do I need a Mac?</summary><p>Pair a Mac with Xcode to run builds. Device installation and App Store Connect submission also depend on your Apple signing and distribution setup.</p></details><details><summary>Can I keep editing in Xcode?</summary><p>Yes. Export the Xcode project and continue working on the source outside of Blueprint.</p></details></div></section>
+<section class="section wrap faq" id="faq">
+  <div><h2>FAQ</h2></div>
+  <div>
+    <details><summary>What do I need to get started?</summary><p>Start with a Mac running Xcode and an Apple Developer account. Connect AI access in Blueprint on the Mac, then scan its QR code with Blueprint on your iPhone or iPad. Your Mac compiles and signs the apps you build in chat.</p></details>
+    <details><summary>How does Blueprint set up a server for my app?</summary><p>If your app needs its own sign-in and shared database, connect your Supabase account on the Mac. Choose a region and approve the hosting plan. Blueprint creates the database, configures sign-in, sets rules for who can read or edit each record, and connects the app’s screens to it.</p><p>The server belongs to your account. For email sign-in, Blueprint guides you through connecting an email sender. Apps that save on the device or sync through iCloud can use those options without a Supabase account.</p></details>
+    <details><summary>What kind of apps can I build?</summary><p>Blueprint builds native apps for iPhone, iPad, and Mac.</p></details>
+    <details><summary>Can I keep editing in Xcode?</summary><p>Yes. Export the Xcode project and continue working on the source outside of Blueprint.</p></details>
+  </div>
+</section>
 <section class="section wrap" id="beta"><div class="download"><img src="icon.png" alt="" width="60" height="60"><h2>Download Blueprint.</h2><p>Get the beta for iPhone, iPad, and Mac on TestFlight.</p><a class="button primary" href="https://testflight.apple.com/join/ysuGGjNv">Download Blueprint <span aria-hidden="true">↗</span></a></div></section></main>
 <footer class="wrap"><a href="/#web-work">← Back to AJ’s portfolio</a><span>Blueprint · Built by AJ Picard</span></footer></body></html>
