@@ -69,8 +69,8 @@
 .step-stage,.bench-figure {display: grid; place-items: center; padding: 30px 14px; border-radius: 25px}
 .step-stage {background-color: #e6effe; background-image: radial-gradient(#89a9d47a 1px,transparent 1.3px); background-size: 16px 16px}
 .story-step:nth-of-type(even) .step-stage {grid-column: 1; grid-row: 1; background-color: #e7f1f3}
-.story-phone {width: clamp(180px,18vw,254px); border: 5px solid #171f30; border-radius: 34px; box-shadow: 0 12px 25px #142a4d30; overflow: hidden; background: #0c1118}
-.story-phone img {width: 100%; height: auto; display: block}
+.story-phone {position: relative; width: clamp(180px,18vw,254px); border: 5px solid #171f30; border-radius: 34px; box-shadow: 0 12px 25px #142a4d30; overflow: hidden; background: #0c1118}
+.story-phone img, .story-phone video {width: 100%; height: auto; display: block}
 .workbench {background: #0b1c38; color: #f3f7ff}
 .bench-inner {display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(25px,6vw,84px); padding-block: clamp(48px,7vw,98px); align-items: center}
 .bench-copy dl {margin: 30px 0 0}
@@ -87,5 +87,9 @@
   .step-copy {justify-self: start; max-width: 46ch}
   .story-step {gap: 18px}
   .story-step:nth-of-type(even) .step-stage {grid-column: auto; grid-row: auto}
-  .story-phone {width: min(64vw,245px)}
+  .story-phone {position: relative; width: min(64vw,245px)}
 }
+
+.story-phone video, .handset video {cursor: pointer}
+.story-phone video:focus-visible, .handset video:focus-visible {outline: 3px solid #8bd5ff; outline-offset: -5px}
+.story-phone .demo-motion {position: absolute; inset: 0; height: 100%; pointer-events: none}
